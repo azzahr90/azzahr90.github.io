@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>أدوات الذكاء الاصطناعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f4ee;
+        --surface: #fffdf8;
+        --surface-2: #efe9dc;
+        --ink: #1c2420;
+        --ink-soft: #4c5750;
+        --line: #ddd5c3;
+        --accent: #0e6b4f;
+        --accent-ink: #ffffff;
+        --amber: #b97d10;
+        --amber-bg: #fbf0d3;
+        --chip-bg: #efe9dc;
+        --chip-active-bg: #0e6b4f;
+        --chip-active-ink: #ffffff;
+        --free-bg: #e2f2e9;
+        --free-ink: #0e6b4f;
+        --shadow: 0 2px 10px rgba(28, 36, 32, .07);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12161a;
+          --surface: #1b2126;
+          --surface-2: #232b31;
+          --ink: #ece7da;
+          --ink-soft: #a9b2ac;
+          --line: #333e45;
+          --accent: #3ecf9e;
+          --accent-ink: #0b1512;
+          --amber: #e5b54a;
+          --amber-bg: #3a2f14;
+          --chip-bg: #232b31;
+          --chip-active-bg: #3ecf9e;
+          --chip-active-ink: #0b1512;
+          --free-bg: #123528;
+          --free-ink: #6fe3b6;
+          --shadow: 0 2px 12px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px 64px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 40px 0 8px; }
+      .hero h1 {
+        font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+        font-size: clamp(30px, 6vw, 46px);
+        font-weight: 900;
+        line-height: 1.25;
+        margin: 0 0 10px;
+      }
+      .hero h1 .hl { color: var(--accent); }
+      .hero p { color: var(--ink-soft); font-size: clamp(15px, 2.6vw, 18px); margin: 0; max-width: 640px; }
+      .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: 8px 16px; font-size: 14px; box-shadow: var(--shadow);
+      }
+      .stat b { color: var(--accent); font-size: 17px; }
+
+      /* ---------- Spotlight (student offer) ---------- */
+      .spotlight {
+        margin-top: 26px;
+        background: var(--amber-bg);
+        border: 1.5px solid var(--amber);
+        border-radius: 16px;
+        padding: 18px 20px;
+        display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      }
+      .spotlight .txt { max-width: 720px; }
+      .spotlight h2 { margin: 0 0 4px; font-size: 18px; font-family: "Cairo", sans-serif; font-weight: 800; }
+      .spotlight p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+      .spotlight a {
+        background: var(--amber); color: #fff; text-decoration: none; font-weight: 700;
+        padding: 10px 20px; border-radius: 10px; font-size: 15px; white-space: nowrap;
+        min-height: 44px; display: inline-flex; align-items: center;
+      }
+      @media (prefers-color-scheme: dark) { .spotlight a { color: #1a1405; } }
+
+      /* ---------- Controls ---------- */
+      .controls { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 18px 0 12px; }
+      .search {
+        width: 100%; font: inherit; font-size: 16px; padding: 12px 16px;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink);
+      }
+      .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .chip {
+        font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+        background: var(--chip-bg); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px; min-height: 40px;
+      }
+      .chip[aria-pressed="true"] { background: var(--chip-active-bg); color: var(--chip-active-ink); border-color: transparent; }
+
+      /* ---------- Sections & cards ---------- */
+      section.cat { margin-top: 34px; }
+      section.cat > h2 {
+        font-family: "Cairo", sans-serif; font-weight: 800; font-size: 23px;
+        margin: 0 0 4px; display: flex; align-items: center; gap: 10px;
+      }
+      section.cat > p { margin: 0 0 16px; color: var(--ink-soft); font-size: 14.5px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px;
+      }
+      .card .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      .card h3 { margin: 0; font-size: 18px; font-weight: 700; }
+      .card h3 .en { color: var(--ink-soft); font-weight: 500; font-size: 14px; }
+      .badge {
+        font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+        background: var(--free-bg); color: var(--free-ink); white-space: nowrap;
+      }
+      .card p { margin: 0; color: var(--ink-soft); font-size: 14.5px; flex: 1; }
+      .card .free-note { font-size: 13.5px; color: var(--ink); background: var(--surface-2); border-radius: 8px; padding: 7px 11px; }
+      .card .free-note b { color: var(--accent); }
+      .card a.visit {
+        margin-top: 4px; align-self: flex-start; color: var(--accent); font-weight: 700;
+        text-decoration: none; font-size: 15px; padding: 6px 2px; min-height: 36px;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .card a.visit:hover { text-decoration: underline; }
+      .hidden { display: none !important; }
+      .empty {
+        text-align: center; color: var(--ink-soft); padding: 44px 16px; font-size: 16px;
+        border: 1.5px dashed var(--line); border-radius: 14px; margin-top: 30px;
+      }
+      footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 13.5px; }
+      @media (max-width: 560px) {
+        .grid { grid-template-columns: 1fr; }
+        .hero { padding-top: 26px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1>كل أدوات <span class="hl">الذكاء الاصطناعي</span><br />في بلاصة وحدة</h1>
+        <p>دليل مرتّب ديال أحسن أدوات الـ AI — محادثة، صور، فيديو، صوت، برمجة ودراسة — مع شنو كتعطي كل وحدة فالخطة المجانية، وروابط مباشرة للمواقع الرسمية.</p>
+        <div class="stats">
+          <span class="stat"><b id="countTools">36</b> أداة</span>
+          <span class="stat"><b>7</b> أصناف</span>
+          <span class="stat">الأغلبية عندها <b>خطة مجانية</b></span>
+        </div>
+      </header>
+
+      <div class="spotlight">
+        <div class="txt">
+          <h2>⭐ عرض الطلبة: عام كامل ديال Gemini مجاناً</h2>
+          <p>ببطاقة الطالب EMSI تقدر تفعّل Google AI Plus لمدة 12 شهر فابور (التحقق بـ SheerID). رد بالك: كيطلب وسيلة دفع عند التسجيل وما كيتخصم والو حتى يسالي العام — وآخر أجل للتسجيل هو 31 دجنبر 2026.</p>
+        </div>
+        <a href="https://gemini.google.com" target="_blank" rel="noopener">جرّب Gemini</a>
+      </div>
+
+      <div class="controls">
+        <input class="search" id="search" type="search" placeholder="قلّب على أداة… (مثال: صور، فيديو، برمجة)" aria-label="البحث في الأدوات" />
+        <div class="chips" id="chips" role="group" aria-label="تصنيفات الأدوات"></div>
+      </div>
+
+      <main id="catalog"></main>
+      <div class="empty hidden" id="empty">ما لقينا حتى أداة كتطابق البحث ديالك. جرّب كلمة أخرى ولا بدّل الصنف.</div>
+
+      <footer>
+        الروابط كلها للمواقع الرسمية ديال الأدوات. حدود الخطط المجانية (عدد الصور، الكريدي، الدقائق…) كتبدّل من عند الشركات من وقت لآخر — تأكد من صفحة الأسعار ديال كل أداة قبل ما تعتمد عليها فخدمة كبيرة.
+      </footer>
+    </div>
+
+    <script>
+      var CATS = [
+        { id: "chat",  name: "💬 محادثة ودراسة", desc: "مساعدات ذكية للأسئلة، الشرح، التلخيص والبحث — تنفعك فالدراسة والخدمة اليومية." },
+        { id: "image", name: "🎨 الصور والتصميم", desc: "توليد وتعديل الصور، اللوجوهات والثمبنيلات من وصف نصي." },
+        { id: "video", name: "🎬 الفيديو والمونتاج", desc: "توليد مقاطع من نص ولا صورة، ومونتاج سريع للشورتس والريلز." },
+        { id: "audio", name: "🎙️ الصوت والموسيقى", desc: "تعليق صوتي طبيعي، توليد الأغاني، وتفريغ الصوت لنص." },
+        { id: "code",  name: "💻 البرمجة", desc: "مساعدات كتابة الكود وتصحيحه — مثالية لمشاريع EMSI والتعلم." },
+        { id: "study", name: "📚 الدراسة والإنتاجية", desc: "تلخيص المحاضرات، تنظيم الملاحظات، العروض والترجمة." },
+        { id: "write", name: "✍️ الكتابة والتسويق", desc: "نصوص، كابشنات وأفكار محتوى لصفحاتك وقنواتك." }
+      ];
+
+      var TOOLS = [
+        /* ---- محادثة ودراسة ---- */
+        { cat: "chat", name: "Gemini", en: "Google", url: "https://gemini.google.com",
+          desc: "مساعد Google الذكي: أسئلة، شرح الدروس، تحليل الصور والملفات، وتوليد الصور حتى هو.",
+          free: "مجاني، وحتى ~100 صورة فالنهار. الطلبة: 12 شهر AI Plus فابور بـ SheerID." },
+        { cat: "chat", name: "ChatGPT", en: "OpenAI", url: "https://chatgpt.com",
+          desc: "الأشهر عالمياً: محادثة، كتابة، برمجة، بحث فالويب ورفع الملفات.",
+          free: "خطة مجانية فيها البحث ورفع الملفات، بحدود استعمال يومية." },
+        { cat: "chat", name: "Claude", en: "Anthropic", url: "https://claude.ai",
+          desc: "قوي بزاف فالكتابة الطويلة، تحليل المستندات والبرمجة، وأسلوبو طبيعي.",
+          free: "خطة مجانية بحدود يومية للرسائل." },
+        { cat: "chat", name: "Perplexity", en: "", url: "https://www.perplexity.ai",
+          desc: "محرك بحث كيجاوبك بأجوبة موثقة بالمصادر — مثالي للبحوث والدراسة.",
+          free: "بحوث عادية بلا حدود + 3 بحوث Pro فالنهار مجاناً." },
+        { cat: "chat", name: "Microsoft Copilot", en: "", url: "https://copilot.microsoft.com",
+          desc: "مساعد مايكروسوفت المبني على نماذج GPT، مدمج مع Bing وOffice.",
+          free: "مجاني بحساب Microsoft، مع توليد صور حتى هو." },
+        { cat: "chat", name: "DeepSeek", en: "", url: "https://chat.deepseek.com",
+          desc: "نموذج صيني مفتوح قوي فالرياضيات والبرمجة والمنطق.",
+          free: "المحادثة مجانية بسخاء مقارنة بالمنافسين." },
+
+        /* ---- الصور والتصميم ---- */
+        { cat: "image", name: "Leonardo AI", en: "", url: "https://leonardo.ai",
+          desc: "توليد صور احترافية بأساليب متنوعة — ممتاز للثمبنيلات والخلفيات.",
+          free: "~150 توكن فالنهار (حوالي 25 صورة)، بلا علامة مائية." },
+        { cat: "image", name: "Ideogram", en: "", url: "https://ideogram.ai",
+          desc: "الأفضل فكتابة النصوص داخل الصور: لوجوهات، أفيشات وملصقات.",
+          free: "حوالي 25 صورة فالأسبوع مجاناً." },
+        { cat: "image", name: "Microsoft Designer / Image Creator", en: "", url: "https://designer.microsoft.com",
+          desc: "توليد صور بـ DALL·E من مايكروسوفت، ساهل وسريع.",
+          free: "مجاني بحساب Microsoft مع رصيد Boosts يتجدد." },
+        { cat: "image", name: "Canva AI", en: "Magic Studio", url: "https://www.canva.com",
+          desc: "تصميم كامل + أدوات AI: توليد صور، إزالة الخلفية، وتوسيع الصور.",
+          free: "خطة مجانية قوية؛ بعض أدوات الـ AI محدودة العدد." },
+        { cat: "image", name: "Adobe Firefly", en: "", url: "https://firefly.adobe.com",
+          desc: "توليد صور وتأثيرات نصية من Adobe، آمن تجارياً.",
+          free: "رصيد توليد شهري مجاني بحساب Adobe." },
+        { cat: "image", name: "Recraft", en: "", url: "https://www.recraft.ai",
+          desc: "صور وشعارات بصيغة Vector قابلة للتعديل — للهوية البصرية.",
+          free: "رصيد يومي مجاني للصور." },
+
+        /* ---- الفيديو والمونتاج ---- */
+        { cat: "video", name: "Kling AI", en: "", url: "https://klingai.com",
+          desc: "توليد فيديو واقعي من نص ولا صورة، حركة وكاميرا مقنعة.",
+          free: "حوالي 66 كريدي فالنهار، مقاطع قصيرة." },
+        { cat: "video", name: "Pika", en: "", url: "https://pika.art",
+          desc: "فيديوهات قصيرة بتأثيرات ممتعة، ساهل للمبتدئين.",
+          free: "حوالي 80 كريدي فالشهر مجاناً." },
+        { cat: "video", name: "Runway", en: "", url: "https://runwayml.com",
+          desc: "منصة احترافية: توليد فيديو وتعديله بأدوات AI متقدمة.",
+          free: "125 كريدي مرة وحدة عند التسجيل." },
+        { cat: "video", name: "CapCut", en: "", url: "https://www.capcut.com",
+          desc: "مونتاج كامل + AI: ترجمة تلقائية، إزالة خلفية، وتحسين الجودة.",
+          free: "تصدير 1080p بلا علامة مائية وبلا حدود." },
+        { cat: "video", name: "Google Flow / Veo", en: "", url: "https://labs.google/fx/tools/flow",
+          desc: "أداة Google لصناعة المشاهد بالذكاء الاصطناعي (Veo وImagen).",
+          free: "رصيد شهري مجاني مع حساب Google — توليد الفيديو كيختلف حسب البلد." },
+        { cat: "video", name: "Luma Dream Machine", en: "", url: "https://lumalabs.ai/dream-machine",
+          desc: "فيديوهات سينمائية من نص ولا صورة بحركة سلسة.",
+          free: "عدد محدود من التوليدات فالشهر مجاناً." },
+
+        /* ---- الصوت والموسيقى ---- */
+        { cat: "audio", name: "ElevenLabs", en: "", url: "https://elevenlabs.io",
+          desc: "أحسن تعليق صوتي طبيعي بزاف من اللغات — للفيديوهات والقصص.",
+          free: "~10.000 حرف فالشهر مجاناً (حوالي 10 دقائق صوت)." },
+        { cat: "audio", name: "Suno", en: "", url: "https://suno.com",
+          desc: "توليد أغاني كاملة (لحن + كلمات + غناء) من وصف بسيط.",
+          free: "50 كريدي فالنهار (حوالي 10 أغاني) — للاستعمال الشخصي فقط فالخطة المجانية." },
+        { cat: "audio", name: "Udio", en: "", url: "https://www.udio.com",
+          desc: "منافس Suno: أغاني بجودة عالية وتحكم أكبر فالأسلوب.",
+          free: "رصيد شهري مجاني للتوليد." },
+        { cat: "audio", name: "Whisper / TurboScribe", en: "", url: "https://turboscribe.ai",
+          desc: "تحويل الصوت والفيديو لنص مكتوب بدقة — للترجمات والملخصات.",
+          free: "3 ملفات فالنهار مجاناً (حتى 30 دقيقة للملف)." },
+        { cat: "audio", name: "Adobe Podcast Enhance", en: "", url: "https://podcast.adobe.com/enhance",
+          desc: "تنقية التسجيلات الصوتية: كيحيّد الضجيج وكيخلي الصوت كأنه من ستوديو.",
+          free: "مجاني بحساب Adobe بحدود يومية." },
+
+        /* ---- البرمجة ---- */
+        { cat: "code", name: "GitHub Copilot", en: "", url: "https://github.com/features/copilot",
+          desc: "مساعد برمجة داخل المحرر: كيكمل الكود وكيقترح حلول كاملة.",
+          free: "مجاني 100% للطلبة المتحققين مع GitHub Student Pack." },
+        { cat: "code", name: "Cursor", en: "", url: "https://www.cursor.com",
+          desc: "محرر كود مبني على الـ AI، كيفهم المشروع كامل وكيعدّل بزاف ديال الملفات.",
+          free: "خطة مجانية بعدد محدود من الطلبات فالشهر." },
+        { cat: "code", name: "Replit", en: "", url: "https://replit.com",
+          desc: "برمجة واستضافة من المتصفح مباشرة، مع مساعد AI — بلا تثبيت والو.",
+          free: "خطة مجانية للمشاريع الصغيرة والتعلم." },
+        { cat: "code", name: "v0", en: "Vercel", url: "https://v0.dev",
+          desc: "كيولّد واجهات مواقع كاملة من وصف نصي — سريع للنماذج الأولية.",
+          free: "رصيد شهري مجاني للتوليد." },
+        { cat: "code", name: "Codeium / Windsurf", en: "", url: "https://windsurf.com",
+          desc: "محرر ومساعد برمجة AI، بديل قوي ومجاني بزاف ديال الخصائص.",
+          free: "خطة مجانية سخية للإكمال التلقائي والمحادثة." },
+
+        /* ---- الدراسة والإنتاجية ---- */
+        { cat: "study", name: "NotebookLM", en: "Google", url: "https://notebooklm.google.com",
+          desc: "ارفع محاضراتك وPDF، وكيجاوبك منهم + كيولّد ملخصات صوتية.",
+          free: "مجاني بحساب Google." },
+        { cat: "study", name: "Notion AI", en: "", url: "https://www.notion.com",
+          desc: "تنظيم الملاحظات والمشاريع مع تلخيص وكتابة بالذكاء الاصطناعي.",
+          free: "خطة Education مجانية (Plus) للطلبة بـ email الجامعة." },
+        { cat: "study", name: "Gamma", en: "", url: "https://gamma.app",
+          desc: "عروض تقديمية ومواقع من فكرة وحدة فدقائق — مثالي للعروض المدرسية.",
+          free: "400 كريدي AI عند التسجيل." },
+        { cat: "study", name: "DeepL", en: "", url: "https://www.deepl.com/translator",
+          desc: "أدق مترجم: فرنسية/إنجليزية/عربية بجودة قريبة من البشر.",
+          free: "ترجمة نصوص مجانية بحدود؛ رفع الملفات محدود." },
+        { cat: "study", name: "WolframAlpha", en: "", url: "https://www.wolframalpha.com",
+          desc: "حل مسائل الرياضيات والفيزياء خطوة بخطوة مع الشرح.",
+          free: "حلول أساسية مجانية؛ الشرح المفصل فالخطة المدفوعة." },
+
+        /* ---- الكتابة والتسويق ---- */
+        { cat: "write", name: "Grammarly", en: "", url: "https://www.grammarly.com",
+          desc: "تصحيح الإنجليزية: قواعد، إملاء وأسلوب — ضروري للإيميلات والتقارير.",
+          free: "التصحيحات الأساسية مجانية فالمتصفح وWord." },
+        { cat: "write", name: "QuillBot", en: "", url: "https://quillbot.com",
+          desc: "إعادة صياغة النصوص وتلخيصها وترجمتها بأسلوب آخر.",
+          free: "إعادة صياغة محدودة الكلمات مجاناً." },
+        { cat: "write", name: "Rytr", en: "", url: "https://rytr.me",
+          desc: "كتابة كابشنات، إعلانات ومنشورات سوشيال ميديا بسرعة.",
+          free: "10.000 حرف فالشهر مجاناً." }
+      ];
+
+      var catalog = document.getElementById("catalog");
+      var chipsBox = document.getElementById("chips");
+      var searchInput = document.getElementById("search");
+      var emptyBox = document.getElementById("empty");
+      var activeCat = "all";
+
+      document.getElementById("countTools").textContent = TOOLS.length;
+
+      function chip(id, label) {
+        var b = document.createElement("button");
+        b.className = "chip"; b.type = "button"; b.textContent = label;
+        b.setAttribute("aria-pressed", id === "all" ? "true" : "false");
+        b.addEventListener("click", function () {
+          activeCat = id;
+          var all = chipsBox.querySelectorAll(".chip");
+          for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-pressed", "true");
+          render();
+        });
+        return b;
+      }
+      chipsBox.appendChild(chip("all", "الكل"));
+      CATS.forEach(function (c) { chipsBox.appendChild(chip(c.id, c.name)); });
+
+      function render() {
+        var q = searchInput.value.trim().toLowerCase();
+        catalog.innerHTML = "";
+        var anyVisible = false;
+        CATS.forEach(function (c) {
+          if (activeCat !== "all" && activeCat !== c.id) return;
+          var items = TOOLS.filter(function (t) {
+            if (t.cat !== c.id) return false;
+            if (!q) return true;
+            return (t.name + " " + t.en + " " + t.desc + " " + t.free).toLowerCase().indexOf(q) !== -1;
+          });
+          if (!items.length) return;
+          anyVisible = true;
+          var sec = document.createElement("section");
+          sec.className = "cat";
+          var h = document.createElement("h2"); h.textContent = c.name; sec.appendChild(h);
+          var p = document.createElement("p"); p.textContent = c.desc; sec.appendChild(p);
+          var grid = document.createElement("div"); grid.className = "grid";
+          items.forEach(function (t) {
+            var card = document.createElement("article"); card.className = "card";
+            var top = document.createElement("div"); top.className = "top";
+            var h3 = document.createElement("h3");
+            h3.textContent = t.name + " ";
+            if (t.en) { var s = document.createElement("span"); s.className = "en"; s.textContent = t.en; h3.appendChild(s); }
+            var badge = document.createElement("span"); badge.className = "badge"; badge.textContent = "مجاني جزئياً";
+            top.appendChild(h3); top.appendChild(badge); card.appendChild(top);
+            var d = document.createElement("p"); d.textContent = t.desc; card.appendChild(d);
+            var fn = document.createElement("div"); fn.className = "free-note";
+            fn.innerHTML = "<b>المجاني:</b> ";
+            fn.appendChild(document.createTextNode(t.free));
+            card.appendChild(fn);
+            var a = document.createElement("a");
+            a.className = "visit"; a.href = t.url; a.target = "_blank"; a.rel = "noopener";
+            a.textContent = "زيارة الموقع ←";
+            card.appendChild(a);
+            grid.appendChild(card);
+          });
+          sec.appendChild(grid);
+          catalog.appendChild(sec);
+        });
+        emptyBox.classList.toggle("hidden", anyVisible);
+      }
+
+      searchInput.addEventListener("input", render);
+      render();
+    </script>
+  </body>
+</html>
